@@ -6,7 +6,9 @@ I built a teaching assistant for the two-day course *Cloud-Native Docker and Kub
 
 ## How students check an answer
 
-The tutor searches the course syllabus and lab instructions, reranks the relevant passages and quotes up to three sources with line numbers. Students can compare a recommendation with the exact instructions for their lab.
+The tutor answers from the course material, then searches for supporting passages. A model selects line ranges and the service copies up to three excerpts directly from the syllabus and lab instructions.
+
+In an offline test with 17 English and Swedish questions, the expected document ranked first in 14 cases using the question alone and all 17 when I added a sample answer. This test measures retrieval before reranking. Answer quality requires a separate evaluation.
 
 ## How the tutor runs
 
