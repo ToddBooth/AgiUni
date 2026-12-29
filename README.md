@@ -1,22 +1,40 @@
-# AgiUni Tutor
+# AgiUni Tutor · Bilingual AI for Docker and Kubernetes
 
-I built a teaching assistant for the two-day course *Cloud-Native Docker and Kubernetes for Developers with AI Tools*. Students can ask questions in English or Swedish, or submit Dockerfiles, Kubernetes manifests and scripts for review.
+I built a tutor for my two-day cloud-native development course. Students can ask in English or Swedish, paste a Dockerfile or Kubernetes manifest, and check the tutor’s explanation against the original lab instructions.
 
-[Explore the AgiUni platform map in Claude](https://claude.ai/artifact/2q9B5Rc15DNVrFVRGD1EWf)
+Adding sample answers to the search query put the expected document first on **17 of 17** offline questions, up from 14 of 17.
 
-## How students check an answer
+[**Explore the AgiUni platform map and tutor design in Claude**](https://claude.ai/artifact/2q9B5Rc15DNVrFVRGD1EWf)
 
-The tutor answers from the course material, then searches for supporting passages. A model selects line ranges and the service copies up to three excerpts directly from the syllabus and lab instructions.
+To try the tutor, choose **Open the agent chat website** in the platform map. Use sample code without credentials or personal data.
 
-In an offline test with 17 English and Swedish questions, the expected document ranked first in 14 cases using the question alone and all 17 when I added a sample answer. This test measures retrieval before reranking. Answer quality requires a separate evaluation.
+## Try a Swedish question
 
-## How the tutor runs
+> Hur bedöms aktivitet 6?
 
-- A public chat website calls a private Agent2Agent (A2A) service registered in Gemini Enterprise. Both services run on Cloud Run in Stockholm.
-- Service identities authenticate requests without shared passwords. A daily spending cap applies even when several students ask questions at once.
-- OpenAI GPT-6.2 Sol generates the answers. Google Cloud hosts the application and its supporting services.
+The student is asking how Activity 6 is assessed. The English rubric ranked second when I searched with the question alone. Adding the sample answer’s terms *pod*, *deployment* and *service* moved the rubric to first place.
 
-## Release checks
+## How I made citations checkable
 
-The documented release passed 200 automated tests (171 Python tests and 29 widget tests) and 18 read-only checks against the live services.
+1. The private agent drafts an answer using the course material.
+2. BM25 searches 205 passages using terms from the question and answer. A model ranks up to 20 candidates and selects line ranges.
+3. Python validates the passage IDs and line numbers, then copies up to three excerpts directly from the course files. Students can compare the advice with the source.
+
+I added tests for malformed model output, including fractional IDs and Boolean line numbers. If reranking fails, the tutor can show the answer without citations.
+
+| Expected document found | Question alone | Question and sample answer |
+|---|---:|---:|
+| First result | 14 of 17 | 17 of 17 |
+| Top 3 | 16 of 17 | 17 of 17 |
+| Top 20 | 17 of 17 | 17 of 17 |
+
+Both methods found every target in the top 20. The improvement was in ranking. This test used sample answers and measured retrieval before model reranking. It did not grade the tutor’s answers.
+
+## Keeping a classroom within budget
+
+The public chat service calls a private Agent2Agent service registered in Gemini Enterprise. Both services run on Google Cloud Run in Stockholm. OpenAI generates the answers. The web service reserves the maximum cost of each answer before starting it and records spending in Firestore.
+
+I simulated **five students asking at once with budget for two answers**. Only two requests reached the simulated agent. I also tested what happens when a student disconnects mid-answer.
+
+An earlier release passed 18 read-only checks against the live services. My latest December 2026 offline run passed **172 Python tests and 29 widget tests**. The deployment checks also scan frontend sources and the compiled widget for credentials.
 
