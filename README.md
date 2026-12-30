@@ -8,6 +8,17 @@ Adding sample answers to the search query put the expected document first on **1
 
 To try the tutor, choose **Open the agent chat website** in the platform map. Use sample code without credentials or personal data.
 
+## Cloud services and vendors
+
+**9 cloud services across 2 vendors · Google Cloud (8) and OpenAI (1).** Google Cloud hosts the tutor and manages access. The private agent calls OpenAI directly to generate answers and rank candidate passages.
+
+| Vendor | Count | Services |
+|---|---:|---|
+| Google Cloud | 8 | Cloud Run, Gemini Enterprise, IAM, Secret Manager, Firestore, Cloud Build, Artifact Registry, Cloud Logging |
+| OpenAI | 1 | Responses API |
+
+The website and private agent are two deployments of Cloud Run, counted once. This inventory covers the tutor and excludes the retired course platform and student lab environments.
+
 ## Try a Swedish question
 
 > Hur bedöms aktivitet 6?
