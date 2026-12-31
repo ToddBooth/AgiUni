@@ -47,5 +47,5 @@ The public chat service calls a private Agent2Agent service registered in Gemini
 
 I simulated **five students asking at once with budget for two answers**. Only two requests reached the simulated agent. I also tested what happens when a student disconnects mid-answer.
 
-An earlier release passed 18 read-only checks against the live services. My latest December 2026 offline run passed **172 Python tests and 29 widget tests**. The deployment checks also scan frontend sources and the compiled widget for credentials.
+An earlier release passed 18 read-only checks against the live services. The December 2026 local suite passed **224 Python tests and 34 widget tests**. I tested a reply cut short while the student was typing another question. The widget preserved the new draft, discarded the partial answer and kept the failed turn out of the next request. The deployment checks also scan frontend sources and the compiled widget for credentials.
 
